@@ -38,6 +38,7 @@ As linguagens de programação servem para nós expressarmos o que queremos que 
   - [Estruturas de Dados em JavaScript](#estruturas-de-dados-em-javascript)
     - [Estruturas de Dados Elementares](#estruturas-de-dados-elementares)
       - [Notação Literal de Objetos em JavaScript](#notação-literal-de-objetos-em-javascript)
+        - [JavaScript Object Notation - JSON](#javascript-object-notation---json)
       - [Classes e Objetos em JavaScript](#classes-e-objetos-em-javascript)
       - [Arrays](#arrays)
       - [Matrizes](#matrizes)
@@ -1909,7 +1910,72 @@ console.log(pessoa.saudacao()); // "Olá, meu nome é João Silva e eu moro em R
 console.log(pessoa.enderecoCompleto); // "Rua das Flores, 123 - Rio Grande/RS."
 ```
 
-A POO está fora do escopo deste guia, porém com o básico sobre métodos e propriedades já é possível criar blocos de dados+lógica (ou estado e comportamento no linguajar orientado a objetos).
+Qualquer propriedade nova pode ser adicionada à um objeto a qualquer momento, mesmo após sua criação. Por exemplo, podemos adicionar uma propriedade `telefone` ao objeto `pessoa`:
+
+```javascript
+pessoa.telefone = {
+    ddd: 53,
+    numero: "98765-4321"
+};
+
+console.log(pessoa.telefone.ddd); // 53
+console.log(pessoa.telefone.numero); // "98765-4321"
+```
+
+Por outro lado, propriedades podem ser removidas dos objetos usando a palavra-chave `delete`:
+
+```javascript
+delete pessoa.telefone; // remove a propriedade telefone do objeto pessoa
+console.log(pessoa.telefone); // undefined (a propriedade telefone não existe mais)
+```
+
+ℹ️ A POO está fora do escopo deste guia, porém com o básico sobre métodos e propriedades já é possível criar blocos de dados+lógica (ou estado e comportamento no linguajar orientado a objetos).
+
+⚠️ Não confunda a notação literal de objetos com JSON. O primeiro é usado na linguagem para descrever objetos, com propriedades e comportamento (métodos). JSON, por outro lado, é uma notação de dados, usada para serializar e transmitir dados entre sistemas, sem comportamento (sem métodos). A seguir, uma breve introdução ao JSON.
+
+##### JavaScript Object Notation - JSON
+
+JSON é uma notação de dados leve e de fácil leitura, usada para representar objetos e estruturas de dados em formato de texto. É amplamente utilizada para troca de informações entre sistemas, especialmente em aplicações web. JSON é baseado na sintaxe de objetos do JavaScript, mas é independente da linguagem, podendo ser usado em diversas linguagens de programação, isto é, existem bibliotecas para manipular JSON em várias linguagens, tais como: C#, Python, Java, etc.
+
+A anatomia de um JSON é composta por pares chave-valor, onde as chaves são strings e os valores podem ser strings, números, booleanos, arrays, objetos ou `null`. A seguir um exemplo de um objeto JSON representando uma pessoa:
+
+```json
+{
+    "nome": "João Silva",
+    "idade": 30,
+    "endereco": {
+        "rua": "Rua das Flores",
+        "numero": 123,
+        "cidade": "Rio Grande",
+        "estado": "RS"
+    },
+    "telefone": {
+        "ddd": 53,
+        "numero": "98765-4321"
+    }
+}
+```
+
+Note duas diferenças importantes entre JSON e a notação literal de objetos em JavaScript:
+
+1. Não há métodos: as funções não podem ser representadas em JSON, apenas dados.
+2. As chaves (nomes da propriedade) devem ser strings entre aspas duplas `"`, como em `"nome"` em vez de só `nome`.
+
+Objetos JSON podem ser convertidos para objetos JavaScript usando a função `JSON.parse()`, e objetos JavaScript podem ser convertidos para JSON usando a função `JSON.stringify()`. Por exemplo:
+
+```javascript
+const jsonString = '{"nome": "João Silva", "idade": 30}';
+// Convertendo JSON para objeto JavaScript
+const pessoa = JSON.parse(jsonString);
+console.log(pessoa.nome); // "João Silva"
+
+// Convertendo objeto JavaScript para JSON
+const pessoaObj = { nome: "Maria Souza", idade: 25 };
+const jsonString2 = JSON.stringify(pessoaObj);
+console.log(jsonString2); // '{"nome":"Maria Souza","idade":25}'
+```
+
+Como JSONs podem ser representados como strings, eles podem ser transmitidos entre sistemas, armazenados em arquivos ou bancos de dados, e utilizados em APIs para troca de informações. A simplicidade e a legibilidade do JSON o tornam uma escolha popular para comunicação entre aplicações web e serviços.
 
 
 #### Classes e Objetos em JavaScript
@@ -2041,6 +2107,8 @@ console.log(horario.horas, horario.minutos, horario.segundosRestantes); // 3, 25
 horario.adicionaSegundos(500);
 console.log(horario.horas, horario.minutos, horario.segundosRestantes); // 3, 33, 5
 ```
+
+Diferente da notação literal, definir classes permite criar múltiplas instâncias do mesmo tipo de objeto, cada uma com seu próprio estado e comportamento. A notação literal é útil para representar um objeto único, enquanto as classes são mais adequadas para criar objetos que compartilham a mesma estrutura e comportamento. Por outro lado, classes podem ser mais verbosas e complexas, enquanto a notação literal é mais concisa e direta. A escolha entre classes e notação literal depende do contexto e dos requisitos do projeto.
 
 
 #### Arrays
