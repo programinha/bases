@@ -46,7 +46,8 @@ As linguagens de programação servem para nós expressarmos o que queremos que 
       - [Mapas](#mapas)
     - [Estruturas de Dados Compostas](#estruturas-de-dados-compostas)
     - [Estruturas de Dados não existentes em JavaScript](#estruturas-de-dados-não-existentes-em-javascript)
-    - [O que ficou de fora deste guia](#o-que-ficou-de-fora-deste-guia)
+  - [Testagem](#testagem)
+  - [O que ficou de fora deste guia](#o-que-ficou-de-fora-deste-guia)
   - [Considerações Finais](#considerações-finais)
 
 
@@ -2439,7 +2440,133 @@ console.log(turma.alunos.get("2026003").nome); // Carlos Souza
 
 Existem diversas estruturas de dados e inúmeras formas de combiná-las. Algumas são mais populares e, portanto, estão disponíveis por padrão nas linguagens e plataformas de programação. No entanto, nenhuma linguagem ou plataforma suporta todas nativamente. É o caso de JavaScript, que não possui nem algumas estruturas de dados populares `record` (registro) ou `struct` (estrutura), como em outras linguagens de programação (como em C, Java, C#). JS também não possui filas (_queues_) e pilhas (_stacks_) como estruturas de dados nativas. Por ser fracamente tipada, não há tuplas (_tuples_) nem outras estruturas homogêneas -- aquelas cujos todos os elementos são do mesmo tipo ou tipo derivado. Para todos esses casos de uso, existem linguagens de programacão mais adequadas, ou então é possível implementar algumas dessas estruturas manualmente em JavaScript, compondo sobre as estruturas de dados elementares disponíveis -- mas sempre tendo em consideração a natureza dinâmica da linguagem.
 
-### O que ficou de fora deste guia
+## Testagem
+
+A testagem de funções, objetos e APIs em JavaScript pode ser feita de diversas formas, dependendo do ambiente de execução (navegador ou Node.js) e das ferramentas disponíveis. Tipicamente, a testagem envolve a criação de casos de teste que verificam se o código se comporta conforme o esperado. Existem frameworks de teste populares para JavaScript, como Vitest, Jest, Mocha e Jasmine, que facilitam a escrita e execução de testes automatizados. Neste guia, vamos estudar o Vitest.
+
+Para adicionar o Vitest ao projeto, é necessário instalar o pacote via npm (Node Package Manager). Execute o seguinte comando no terminal:
+
+```bash
+npm install --save-dev vitest
+```
+
+Para declarar o vitest como script de teste no `package.json`, adicione a seguinte linha:
+
+```json
+"scripts": {
+    "test": "vitest"
+}
+```
+
+Para rodar os testes, utilize o comando:
+
+```bash
+npm test
+```
+
+Ou diretamente pelo Vitest:
+
+```bash
+npx vitest run
+```
+
+Os testes são escritos em arquivos separados, geralmente com a extensão `.test.js` ou `.spec.js`. A seguir, um exemplo de teste simples usando Vitest:
+
+```javascript
+import { describe, it, expect } from 'vitest'; 
+import { potencia } from './matematica.js'; // importa a função a ser testada
+
+describe('Função potencia', () => {
+    it('deve retornar 8 quando base é 2 e expoente é 3', () => {
+        expect(potencia(2, 3)).toBe(8);
+    });
+
+    it('deve retornar 1 quando base é qualquer número e expoente é 0', () => {
+        expect(potencia(5, 0)).toBe(1);
+        expect(potencia(-3, 0)).toBe(1);
+    });
+
+    it('deve retornar o valor correto para expoentes negativos', () => {
+        expect(potencia(2, -2)).toBeCloseTo(0.25);
+    });
+});
+```
+
+O vitest também permite checar se uma função lança erros esperados, como no exemplo a seguir:
+
+```javascript
+import { describe, it, expect } from 'vitest';
+import { potencia } from './matematica.js';
+
+describe('Função potencia', () => {
+    it('deve lançar erro quando base não é um número', () => {
+        expect(() => potencia('a', 2)).toThrow('Base deve ser um número');
+    });
+
+    it('deve lançar erro quando expoente não é um número', () => {
+        expect(() => potencia(2, 'b')).toThrow('Expoente deve ser um número');
+    });
+});
+```
+
+Além disso, podemos verificar o retorno de valores vazios, nulos, indefinidos e outros casos de borda para garantir que a função se comporte corretamente em todas as situações possíveis, por exemplo:
+
+```javascript
+import { describe, it, expect } from 'vitest';
+import { find } from './arrays.js';
+
+describe('Função find', () => {
+    it('deve retornar undefined quando o array está vazio', () => {
+        expect(find([], x => x > 0)).toBeUndefined();
+    });
+
+    it('deve retornar undefined quando nenhum elemento satisfaz a condição', () => {
+        expect(find([1, 2, 3], x => x > 5)).toBeUndefined();
+    });
+
+    it('deve retornar o primeiro elemento que satisfaz a condição', () => {
+        expect(find([1, 2, 3, 4], x => x % 2 === 0)).toBe(2);
+    });
+});
+```
+
+A maioria das assertivas de teste estão descritas a seguir:
+
+```js
+// comparações simples
+expect(value).toBe(expected) // Strict equality (Object.is)
+expect(value).toEqual(expected) // Deep equality (verifica o conteúdo das propriedades).
+expect(value).toStrictEqual(expected) // Deep equality (verifica inclusive os tipos)
+expect(value).not.toBe(expected) // Inverte
+// veracidade ou falsidade
+expect(value).toBeDefined() // deve ser definido
+expect(value).toBeUndefined() // deve ser indefinido
+expect(value).toBeNull() // deve ser nulo
+expect(value).toBeNaN() // deve ser NaN
+expect(value).toBeTruthy() // deve ser verídico
+expect(value).toBeFalsy() // deve ser falseável (0, false, "", null).
+// comparações numéricas
+expect(value).toBeGreaterThan(n) // deve ser maior que
+expect(value).toBeGreaterThanOrEqual(n) 
+expect(value).toBeLessThan(n) // deve ser menor que
+expect(value).toBeLessThanOrEqual(n)
+expect(value).toBeCloseTo(n, precision) // deve ser próximo à
+// strings
+expect(string).toMatch(regex) // deve seguir o padrão
+expect(string).toContain(excerto) // deve conter o excerto
+expect(string).toHaveLength(n) // deve ter o comprimento
+// arrays e objetos
+expect(array).toContain(item) // deve conter o item
+expect(array).toContainEqual(item) // checar se um dado objeto com a estrutura existe no array
+expect(object).toHaveProperty(keyPath, value?) // verificar se o objeto tem certa propriedade
+expect(object).toMatchObject(subset) // verificar se o objeto possui certas propriedades
+// erros e exceções
+expect(fn).toThrow(error?) // verifica se a fução lança uma exceçã
+```
+
+
+
+## O que ficou de fora deste guia
 
 Diversos conceitos, técnicas e práticas ficaram de fora deste guia. Para um conteúdo abrangente, considere o livro JavaScript: O guia definitivo <https://www.amazon.com.br/JavaScript-guia-definitivo-David-Flanagan/dp/8582606990>.
 
