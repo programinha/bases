@@ -1,6 +1,6 @@
 # As Bases com JavaScript
 
-As linguagens de programação servem para nós expressarmos o que queremos que o computador faça. Como os idiomas humanos, elas são diferentes na escrita (sintaxe) e até na forma de organizar o pensamento (paradigma de programação). Até usando a mesma linguagem podemos encontrar diversas maneiras de resolver um mesmo problema. No entanto, todas essas linguagens compartilham construtos comuns para guardar o estado do programa, decidir o que fazer dada uma condição, realizar um conjunto de tarefas um determinado número de vezes, obter e devolver informações, modularizar uma solução reutilizável, etc. Esse guia apresenta esses construtos usando a linguagem de programação JavaScript.
+As linguagens de programação servem para nós expressarmos o que queremos que o computador faça. Como os idiomas humanos, elas são diferentes na escrita (sintaxe) e até na forma de organizar o pensamento (paradigma de programação). Até usando a mesma linguagem podemos encontrar diversas maneiras de resolver um mesmo problema. No entanto, todas essas linguagens compartilham construtos comuns para guardar o estado do programa, decidir o que fazer dada uma condição, realizar um conjunto de tarefas um determinado número de vezes, obter e devolver informações, modularizar seções inteiras de código para tornar o programa reutilizável, etc. Esse guia apresenta esses construtos usando a linguagem de programação JavaScript.
 
 ## Sumário
 
@@ -9,10 +9,10 @@ As linguagens de programação servem para nós expressarmos o que queremos que 
   - [Prelúdio](#prelúdio)
   - [Introdução](#introdução)
     - [História do JavaScript](#história-do-javascript)
-    - [Linguagem interpretada](#linguagem-interpretada)
+    - [Linguagem Interpretada](#linguagem-interpretada)
     - [Linguagem de Tipagem Dinâmica](#linguagem-de-tipagem-dinâmica)
     - [Linguagem de Tipagem Fraca](#linguagem-de-tipagem-fraca)
-    - [Ambiente de Execução](#ambiente-de-execução)
+    - [Ambiente de Execução -- RUNTIME](#ambiente-de-execução----runtime)
     - [Instalando o Node.js](#instalando-o-nodejs)
   - [Estado e Computação](#estado-e-computação)
     - [Valores](#valores)
@@ -51,34 +51,35 @@ As linguagens de programação servem para nós expressarmos o que queremos que 
 
 ## Prelúdio
 
-Por que mais um livro sobre as bases da programação na era quando podemos escrever um prompt para uma Inteligência Artifical escrever o código por nós? 
+Por que mais um livro sobre as bases da programação `🤔` na era quando podemos escrever um prompt para uma Inteligência Artifical (IA) escrever o código por nós? 
 
-IA e Large Language Models (modelos de linguagem de larga escala) são máquinas estatísticas que irão produzir o texto mais provável com base no conteúdo usado para treinar essas IAs e os ajustes dados. Se você usar o CoPilot e começar a escrever uma função 'function potencia', ele vai buscar e sugerir a solução mais provável (simples, até simplória). Usando o ChatGPT ele gera conforme a imagem a seguir, uma versão direta e outra mais manual (sem o operador `**`). Em ambos, não são tratados os casos excepcionais (e se base não for numérico? E se expoente não for informado?). Também não nenhum aprendizado aqui, pois, incrivelmente, o aprendizado acontece pelos dedos antes do cérebro. Isto é, você aprende o que você digita -- a famosa memória mecânica, ou em Inglês _muscle memory_. Todo o código gerado por IA precisará de manutenção. Implementar é apenas 1/3 ou menos do esforço, sendo a maior parte dedicada à manutenção. Você não vai lembrar de algo que não escreveu. De algum modo, gerar com IA é um copiar/colar com identificação automática do contexto, não passa pelo seu cérebro, o que a área da psicologia chama de _cognitive offloading_, em outra palavras, livrar-se de usar a cognição, o pensamento. Diversos estudos apontam para a atrofia, a perda de habilidades (ou nem o ganho delas se você ainda está aprendendo), a dificuldade de manter o código no médio e longo prazo. Enfim, usar IA é apenas a dose de dopamina de fazer algo rápido, ter a impressão de produtividade, não obter nenhuma habilidade relevante e terminar não tendo condições de escrever código por si mesmo, nas situações que isso for exigido. Não há problema em usar IA, quando você sabe o que ela está produzindo, é capaz de auditar, corrigir, fazer ajustes que melhoram a solução, pois você sabe programar e seria capaz de resolver o mesmo problema sem IA, pois a está usando por conveniência e não por dependência. 
+IA é um termo amplo, enquanto aqui estamos falando de LLMs --- Large Language Models (modelos de linguagem de larga escala). As LLMs são máquinas estatísticas que irão produzir o texto mais provável com base no conteúdo usado para treinar essas IAs e os ajustes dados. Se você usar o CoPilot e começar a escrever uma função 'function potencia', ele vai buscar e sugerir a solução mais provável (simples, até simplória). Usando o ChatGPT ele gera conforme a imagem a seguir, uma versão direta e outra mais manual (sem o operador `**`). Em ambos, não são tratados os casos excepcionais (e se base não for numérico? E se expoente não for informado?). Também não nenhum aprendizado aqui, pois, incrivelmente, o aprendizado acontece pelos dedos antes do cérebro. Isto é, você aprende o que você digita -- a famosa memória mecânica, ou em Inglês _muscle memory_. Todo o código gerado por IA precisará de manutenção. Implementar é apenas 1/3 ou menos do esforço, sendo a maior parte dedicada à manutenção. Você não vai lembrar de algo que não escreveu. De algum modo, gerar com IA é um copiar/colar com identificação automática do contexto, não passa pelo seu cérebro, o que a área da psicologia chama de _cognitive offloading_, em outra palavras, quando um livra-se de usar a própria cognição, o próprio pensamento, o próprio raciocínio. Diversos estudos apontam para a atrofia, a perda de habilidades (ou **nem o ganho delas se você ainda está aprendendo**), a dificuldade de manter o código no médio e longo prazo. Enfim, usar IA é apenas a dose de dopamina de fazer algo rápido, ter a impressão de produtividade, não obter nenhuma habilidade relevante e terminar não tendo condições de escrever código por si mesmo, nas situações que isso for exigido. Não há problema em usar IA, quando você sabe o que ela está produzindo, é capaz de auditar, corrigir, fazer ajustes que melhoram a solução, pois você sabe programar e seria capaz de resolver o mesmo problema sem IA, pois a está usando por conveniência e não por dependência. 
 
 ## Introdução
 
+Esta seção aborda o começo do JavaScript, porque ela é relevante, quais suas características e como chegou até aqui. Não é um capítulo mão-na-massa, mas fornece as bases teóricas mínimas para compreender porque _as coisas são do jeito que são_.
+
 ### História do JavaScript
 
-A história serve para compreender o presente através do passado.
+A história serve para compreender o presente através do passado -- e talvez ter um vislumbre do futuro.
 
-Até meados dos ano 90 a web era estática. A empresa por trás do navegador (Netscape) mais popular da época, a Netscape Communications usava Java (Java Applets) para adicionar recursos dinâmicos nos web sites. No entanto, eles queriam uma linguagem nova, que fosse desenhada especificamente para a web e que se integrasse naturalmente ao browser -- diferente de Java. Assim, em abril de 1995 contrataram o programador Brendan Eich (hoje -2025- CEO da Brave Software) para desenvolver uma linguagem dinâmica, simples e adequada aos recursos da web e dos navegadores. Eich desenvolveu um protótipo funcional da linguagem (incluindo o runtime para execução) em incríveis 10 dias. pois a pressão por prazo era enorme. A linguagem foi chamada inicialmente de "Mocha" (havia até um loguinho de café), depois LiveScript, mas a Netscape queria pegar carona na popularidade da linguagem Java e renomeou a linguagem para JavaScript em dezembro de 95. O nome ajudou a impulsionar o marketing no hype em torno de Java à época, mas ao custo dos desenvolvedores ficaram confusos, até hoje, com as duas linguagens, pois a parte um pouco da sintaxe, as duas linguagens são bem diferentes. Brendan, em vez de tomar influencia apenas de Java (como pediram os empresários) para desenhar a linguagem, pegou emprestado características de programação orientada a objetos e funcional inspiradas nas linguagens Self (herança prototípica) e Scheme (programação funcional), fazendo dela uma linguagem um pouco "diferente" do tradicional em certo aspectos.
+Até meados dos ano 90 a _web_ era estática. A empresa por trás do Netscape Navigator, o _browser_ mais popular da época,  usava Java (Java Applets) para adicionar recursos dinâmicos nos _web sites_. No entanto, eles queriam uma linguagem nova, que fosse desenhada especificamente para a _web_ e que se integrasse naturalmente ao _browser_ -- diferente de Java, que exigia um processo externo. Assim, em abril de 1995 contrataram o programador Brendan Eich (hoje -2026- CEO da Brave Software) para desenvolver uma linguagem dinâmica, simples e adequada aos recursos da _web_ e dos navegadores. Eich desenvolveu um protótipo funcional da linguagem (incluindo o _runtime_ para execução) em incríveis 10 dias, pois a pressão por prazo era enorme. A linguagem foi chamada inicialmente de "Mocha" (havia até um _loguinho_ de café `☕`), depois LiveScript, mas a Netscape queria pegar carona na popularidade da linguagem Java e renomeou a linguagem para JavaScript em dezembro de 95. O nome ajudou a impulsionar o marketing no _hype_ em torno de Java à época, mas ao custo dos desenvolvedores ficaram confusos -- até hoje -- com as duas linguagens, pois apesar da sintaxe similar as duas linguagens são bem diferentes no paradigma que implementam. Brendan, em vez de tomar influencia apenas de Java (como pediram os empresários) para desenhar a linguagem, pegou emprestado características de programação orientada a objetos e funcional inspiradas nas linguagens Self (herança prototípica) e Scheme (programação funcional), fazendo dela uma linguagem um pouco "diferente" do tradicional em certo aspectos.
 
-Nesta época acontecia a guerra dos navegadores: competiam o Netscape, Internet Explorer da Microsoft, Mosaic e outros, até o fim da década de 90 e início dos 2000. Com isso, a Microsoft criou sua própria implementação chamada JScript (uma versão customizada e em muitos aspectos, imcompatível), para o seu navegador da época, o Internet Explorer 3. Essa ausência de padrão era parte da "guerra dos navegadores", onde os desenvolvedores se viravam para escrever código JavaScript que executasse tanto no Internet Explorer (JScript) como nos outros. Isso levou a Netscape Communications a submeter o JavaScript à European Computer Manufacturers Association (ECMA) para documentar e padronizar, resultando na especificação ECMAScript (ECMA-262), publicada pela primeira vez em junho de 1997. Enquanto o JavaScript é a implementação usada nos navegadores, o ECMAScript é a especificação oficial e neutra em relação aos fornecedores. A versão atualizada do ECMA está disponível em https://tc39.es/ecma262/2025/
+Fato importante `ℹ️` nesta mesma época acontecia a guerra dos navegadores: competiam o Netscape, Internet Explorer da Microsoft, Mosaic e outros, até o fim da década de 90 e início dos 2000. Durante esta época, a Microsoft criou sua própria implementação chamada JScript (uma versão customizada e em muitos aspectos, incompatível com a proposta original), para o seu navegador da época, o Internet Explorer 3. Essa ausência de padrão (proposital) era parte da "guerra dos navegadores", onde os desenvolvedores, portanto, se viravam para escrever código JavaScript que executasse tanto no Internet Explorer (JScript) como nos outros -- isto é, tomavam o _dano colaterial_. Isso levou a Netscape Communications a submeter o JavaScript à European Computer Manufacturers Association (ECMA) para documentar e padronizar a linguagem, resultando na especificação ECMAScript (ECMA-262), publicada pela primeira vez em junho de 1997. Enquanto o JavaScript é a implementação usada nos navegadores, o ECMAScript é a especificação oficial e neutra em relação aos fornecedores. A versão atualizada do ECMA está disponível em https://tc39.es/ecma262/2025/ Hoje, as implementações seguem o padrão ECMA -- ainda bem --, por isso você verá JavaScript sendo referenciado como ECMA em alguns materiais.
 
-Por bastante tempo, JavaScript não foi considerada uma linguagem para projetos sérios, sendo tomada como uma "linguagem de brinquedo" para validar formulários -- e abrir pop-ups. Isso mudou por volta de 2005 com a popularização do uso de AJAX (Asynchronous JavaScript and XML) nas páginas, uma técnica que permitia que páginas da web atualizassem apenas parte do conteúdo,  dinamicamente e sem recarregar a página inteira (isso acontecia antes, acredite), como acontece no Gmail, Google Maps, Instagram e todas as aplicações web modernas.
+Tenha em consideração que, por bastante tempo, JavaScript não foi considerada uma linguagem para projetos sérios, sendo tomada como uma "linguagem de brinquedo", ou apenas para validar formulários -- e abrir pop-ups de propaganda `😠`. Isso mudou por volta de 2005 com a popularização do uso de AJAX (Asynchronous JavaScript and XML) nas páginas, uma técnica que permitia que páginas da web atualizassem apenas parte do conteúdo, dinamicamente e sem recarregar a página inteira (isso acontecia antes, acredite), como acontece no Gmail, Google Maps, Instagram e todas as aplicações _web_ modernas. Esse foi o primeiro renascimento do JS.
 
-JavaScript ainda veio a ter um segundo salto de popularidade quando quando Ryan Dahl introduziu o Node.js em 2009, extraindo o motor de execução do JavaScript do browser Chrome (o V8 Engine) e permitindo que o JavaScript fosse executado no lado do servidor, fora do navegador. Neste caso, fazendo o JavaScript ser usado tanto para desenvolvimento front-end quanto back-end, criando o "JavaScript omni-stack" e solidificando seu papel como uma linguagem séria, de uso abrangente e de propósito geral.
+O segundo renascimento veio através ddo salto de popularidade quando quando Ryan Dahl introduziu o Node.js em 2009, extraindo o motor de execução do JavaScript do *browser* Chrome (chamado V8 Engine) e permitindo que o JavaScript fosse executado no lado do servidor, fora do navegador. Isto permitiu que JavaScript fosse usado tanto para desenvolvimento front-end quanto back-end, criando o _"JavaScript omni-stack"_ e solidificando seu papel como uma linguagem séria, de uso abrangente e de propósito geral.
 
-Nos dias atuais, JavaScript é amplamente utilizada¹, tornando-se uma linguagem de programação multipropósito, permitindo o desenvolvimento para Web, Desktop (para Windows, Mac OS, Linux, através do Electron, ex.: Discord e Slack), Server-Side (aplicações no servidor) e Mobile (celular, tablets e dispositvos móveis e geral).
-rd, Slack, etc.
+Nos dias atuais, JavaScript é amplamente utilizada¹, tornando-se uma linguagem de programação multipropósito, permitindo o desenvolvimento para Web, Desktop (para Windows, Mac OS, Linux, através do [Electron](https://www.electronjs.org) ou [Tauri](https://v2.tauri.app), ex.: Discord e Slack), Server-Side (aplicações no servidor) e [Mobile](https://reactnative.dev) (celular, tablets e dispositvos móveis e geral).
 
 ¹ _Most popular technologies_, disponível em: <https://survey.stackoverflow.co/2025/technology>
 
-### Linguagem interpretada
+### Linguagem Interpretada
 
-JavaScript é uma linguagem interpretada, assim como PHP, Python e Ruby, em oposição a uma linguagem compilada como C, Java e Rust. Por interpretada, entende-se que o código fonte é executado diretamente por um interpretador, sem a necessidade de um processo de compilação prévio para transformar o código fonte em código de máquina executável.
+JavaScript é uma linguagem interpretada, assim como PHP, Python e Ruby, em oposição a uma linguagens compiladas como C, Java e Rust. Por interpretada, entende-se que o código fonte é executado diretamente por um interpretador, sem a necessidade de um processo de compilação prévio para transformar o código fonte em código de máquina executável.
 
-No navegador, o interpretador de JavaScript é parte do motor do navegador (como V8 no Google Chrome e Node.js, SpiderMonkey no Firefox, JavaScriptCore no Safari, etc.). Em ambientes fora do navegador, como o Node.js, o interpretador é parte do ambiente de execução.
+No navegador, o interpretador de JavaScript é parte do motor do navegador (como V8 no Google Chrome e Node.js, SpiderMonkey no Firefox, JavaScriptCore no Safari, etc). Em ambientes fora do navegador, como o Node.js, o interpretador é parte do ambiente de execução -- chamado de _runtime_.
 
 Experimente o interpretador agora mesmo abrindo o console do seu navegador (geralmente com `F12` ou `CTRL + SHIFT + J`) e digite:
 
@@ -89,7 +90,7 @@ alert(`Olá, ${prompt("Qual é o seu nome?")}!`);
 
 ### Linguagem de Tipagem Dinâmica
 
-JavaScript é uma linguagem de tipagem dinâmica, assim como Python, Ruby e PHP, em oposição a linguagens de tipagem estática como C, C# e Java. Por tipagem dinâmica, entende-se que o tipo de uma variável é pós-determinado e conhecido em tempo de execução, permitindo maior flexibilidade na atribuição de valores. Isto é, o tipo não é declarado junto com a variável, permitindo que a variável assuma o tipo do valor que é atribuído a no momento e podendo mudar ao longo do tempo.
+JavaScript é uma linguagem de tipagem dinâmica, assim como Python, Ruby e PHP, em oposição a linguagens de tipagem estática como C, C# e Java. Por tipagem dinâmica, entende-se que o tipo de uma variável é pós-determinado e conhecido em tempo de execução, permitindo maior flexibilidade na atribuição de valores. Isto é, o tipo não é declarado junto com a variável, permitindo que a variável assuma o tipo do valor que é atribuído a ela no momento e podendo mudar ao longo do tempo, sem restrições.
 
 Experimente agora mesmo no console do seu navegador:
 
@@ -102,9 +103,10 @@ valor = {}; // e agora ele é um objeto
 console.log(typeof valor); // "object"
 ```
 
+
 ### Linguagem de Tipagem Fraca
 
-JavaScript é uma linguagem de tipagem fraca (_weak typing_), assim como PHP e Perl, em oposição a linguagens de tipagem forte (_strong typing_) como Python, Ruby e Java. Por tipagem fraca, entende-se que o interpretador realiza conversões automáticas entre tipos de dados quando necessário. Também é possível realizar diversas operações com variáveis e literais de tipos diferentes, como subtrair uma string a um número, verificar se um número é maior que um array, comparar se um valor booleano é igual a uma string, etc. Essas conversões automáticas podem levar a resultados inesperados se o programador não for ciente dessas regras de coerção de tipos, que são complexas e implícitas.
+JavaScript é uma linguagem de tipagem fraca (_weak typing_), assim como PHP e Perl, em oposição a linguagens de tipagem forte (_strong typing_) como Python, Ruby e Java. Por tipagem fraca, entende-se que o interpretador realiza conversões automáticas entre tipos de dados quando necessário. Também é possível realizar diversas operações com variáveis e literais de tipos diferentes, como subtrair uma string de um número, verificar se um número é maior que um _array_, comparar se um valor booleano é igual a uma string, etc. Essas conversões automáticas podem levar a resultados inesperados se o programador não for ciente dessas regras de coerção de tipos, que são complexas e implícitas.
 
 Considere os seguintes exemplos:
 
@@ -153,7 +155,7 @@ console.log(b); // null
 console.log(typeof b); // "object" (isso é um bug histórico em JavaScript)
 ```
 
-A tipagem fraca é normalmente usada para tirar vantagem na comparação booleana, com os conceitos de truthy e falsy values (valores verídicos e não verídicos em contexto booleano). Em JavaScript, os seguintes valores são considerados falsy (falsos) em um contexto booleano:
+A tipagem fraca é normalmente usada para facilitar a comparação booleana, com os conceitos de _truthy_ e _falsy values_ (valores verídicos e não verídicos em contexto booleano). Em JavaScript, os seguintes valores são considerados _falsy_ (inverídicos) em um contexto booleano:
 
 - `false`
 - `0` (zero)
@@ -164,7 +166,7 @@ A tipagem fraca é normalmente usada para tirar vantagem na comparação boolean
 - `NaN` (Not a Number)
 - `0.0` (zero ponto flutuante)
 
-Todos os outros valores são considerados truthy (verdadeiros) em um contexto booleano.
+Todos os outros valores são considerados _truthy_ (verídicos) em um contexto booleano.
 
 Considere as seguintes comparações:
 
@@ -187,9 +189,9 @@ if (valor) console.log("valor é verdadeiro:", valor); // é: valor é verdadeir
 ```
 
 
-### Ambiente de Execução
+### Ambiente de Execução -- RUNTIME
 
-JavaScript é executado em diversos ambientes e plataformas, desde que seja disponibilizado um JavaScript _engine_ (motor (interpretador) JavaScript). Os ambientes mais comuns são os navegadores web e a plataforma Node.js. Cada ambiente fornece APIs específicas que permitem interagir com o sistema onde o JavaScript está sendo executado. Por exemplo, em um navegador você pode pegar a localização geográfica do usuário através da API de Geolocalização, enquanto no Node.js você pode acessar o sistema de arquivos onde o código está rodando (isto não é possível no navegador, seria uma incrível falha de segurança).
+JavaScript pode ser executado em diversos ambientes e plataformas, desde que seja disponibilizado um JavaScript _engine_ (motor (interpretador) JavaScript). Os ambientes mais comuns são os navegadores *web* (_browsers_) e a plataforma Node.js. Cada ambiente fornece APIs específicas que permitem interagir com o sistema onde o JavaScript está sendo executado. Por exemplo, em um navegador você pode pegar a localização geográfica do usuário através da API de Geolocalização, enquanto no Node.js você pode acessar o sistema de arquivos onde o código está rodando (isto não é possível no navegador, seria uma incrível falha de segurança).
 
 Teste você mesmo no console do navegador:
 
@@ -199,7 +201,7 @@ navigator.geolocation.getCurrentPosition(function(position) {
 });
 ```
 
-O objeto `navigator` é uma API específica do ambiente do navegador e não está disponível no Node.js, por exemplo.
+`⚠️` O objeto `navigator` é uma API específica do ambiente do navegador e não está disponível no Node.js, por exemplo.
 
 Para executar JavaScript fora do navegador é necessário instalar o Node.js. Se já está instalado, o código a seguir lista os arquivos no diretório atual (semelhante ao comando `ls` no Linux/Mac ou `dir` no Windows):
 
@@ -208,24 +210,24 @@ const fs = require('fs');
 fs.readdir('.', (err, files) => {
     if (!err) {
         console.log('Arquivos no diretório atual:');
-        files.forEach(console.log(file));
+        files.forEach(console.log);
     } else {
         console.error('Erro ao ler o diretório:', err);
     }
 });
 ```
 
-Este código não funciona em navegadores, pois a API `fs` (_file system_) é específica do Node.js e não está disponível em ambientes web por razões de segurança.
+`⚠️` O código acima não funciona em navegadores, pois a API `fs` (_file system_) é específica do Node.js e não está disponível em ambientes *web* por razões de segurança.
 
 
 ### Instalando o Node.js
 
-Para instalar o Node.js, siga os passos abaixo:
+Para instalar o Node.js, siga os passos a seguir:
 
 1. Acesse o site oficial do Node.js: [https://nodejs.org/](https://nodejs.org/);
 2. Baixe o instalador adequado para o seu sistema operacional (Windows, macOS, Linux) -- de preferência a versão LTS (Long Term Support -- suporte de longo prazo);
 3. Execute o instalador e siga as instruções no assistente de instalação;
-4. Após a instalação, abra o terminal (Prompt de Comando no Windows, Terminal no macOS/Linux) e verifique se o Node.js foi instalado corretamente:
+4. Após a instalação, abra o terminal (Prompt de Comando no Windows, Terminal no macOS/Linux) e verifique se o Node.js foi instalado corretamente digitando:
 
 
 ```bash
@@ -242,7 +244,7 @@ Há três maneiras para executar um código JavaScript usando o Node.js:
 
 ```js
 // programinha.js
-console.log("Um programinha JavaScript") // o ; é opcional, mas recomendado!
+console.log("Um programinha JavaScript") // o ponto-e-vírgula ; é opcional, mas recomendado!
 ```
 
 Recortes pequenos de código neste guia podem ser testados diretamente no console do navegador, no REPL do Node.js ou diretamente no terminal (3ra opção acima). Exemplos maiores podem ser salvos em arquivos `.js` e executados com o Node.js. Os projetos mais complexos serão criados usando o gerenciador de pacotes `npm` (Node Package Manager), que é instalado automaticamente junto com o Node.js (e que será explicado mais adiante nesse guia).
@@ -250,11 +252,11 @@ Recortes pequenos de código neste guia podem ser testados diretamente no consol
 
 ## Estado e Computação
 
-Esta seção apresenta os conceitos básicos de valores, variáveis, operadores, expressões, sentenças, declarações e blocos em JavaScript.
+Esta seção apresenta os conceitos básicos de valores, variáveis, operadores, expressões, sentenças, declarações e blocos em JavaScript. Um programa precisa _"lembrar"_ onde parou, precisa saber em que estado está (desculpe a redundância) e como mudar de um estado para outro. Por isso existem valores em memória (variáveis) e modos de trasformá-los, sendo a mais pura essência de um programa -- sem necessidade de classes, funções, objetos, etc.
 
 ### Valores
 
-Em JavaScript e demais linguagens, as informações são valores declarados no código. Valores são as unidades básicas de dados que o programa manipula. Eles podem ser números, textos, objetos, funções, listas, entre outros. Tenha em consideração que **cada valor tem um tipo associado a ele**, que determina como o valor pode ser usado e quais operações podem ser realizadas sobre ele.
+Em JavaScript e demais linguagens, as informações são valores declarados no código. **Valores são as unidades básicas de dados** que o programa manipula. Eles podem ser números, textos, objetos, funções, listas, entre outros. Tenha em consideração que **cada valor tem um tipo associado a ele**, que determina como o valor pode ser usado e quais operações podem ser realizadas sobre ele.
 
 JavaScript possui duas categorias principais de valores: primitivos e objetos. Primeiramente, vamos explorar os primitivos, listados abaixo:
 
@@ -274,7 +276,7 @@ console.log(typeof 42); // "number"
 console.log(typeof "Olá, mundo!"); // "string"
 console.log(typeof true); // "boolean"
 console.log(typeof undefined); // "undefined"
-console.log(typeof null); // "object"
+console.log(typeof null); // "object" -- esse é um bug que perdura até hoje, pois null é um primitivo, não um objeto.
 console.log(typeof Symbol("id")); // "symbol"
 console.log(typeof 9007199254740991n); // "bigint"
 
@@ -283,20 +285,24 @@ console.log(2 / 0); // Infinity
 console.log("texto" / 2); // NaN
 ```
 
-Números em JavaScript são representados usando o formato de ponto flutuante de 64 bits (IEEE 754). Isso significa que há limitações na precisão dos números, especialmente para números muito grandes ou muito pequenos. Além disso, operações aritméticas podem resultar em imprecisões devido à forma como os números são representados internamente. Por exemplo:
+Números em JavaScript são representados usando o formato de ponto flutuante de 64 bits padronizado pela (IEEE 754)[https://www.h-schmidt.net/FloatConverter/IEEE754.html]. Isso significa que há limitações na precisão dos números, especialmente para números muito grandes ou muito pequenos. Além disso, operações aritméticas podem resultar em imprecisões devido à forma como os números são representados internamente. Por exemplo:
 
 ```javascript
 console.log(0.1 + 0.2); // 0.300000000
 ```
 
-Números gastam 64 bits, enquanto strings usam 16 bits por caractere (UTF-16). Portanto, manipular strings pode ser mais custoso em termos de memória do que manipular números. A seguinte string gasta 80 bits (5 caracteres x 16 bits):
+`⚠️` Todos os números, exceto `BigInt`, são decimais, mesmo o número `2` é representado como um flutuante `2.0`.
+
+Números tomam 64 bits (8 bytes) para serem representados, enquanto _strings_ usam 16 bits (2 bytes) por caractere (UTF-16)[https://developer.mozilla.org/en-US/docs/Glossary/UTF-16]. Portanto, manipular _strings_ pode ser mais custoso em termos de memória do que manipular números. A seguinte _string_ gasta 96 bits (4 caracteres x 16 bits e um caractere emoji x 32 bits):
 
 ```javascript
-var saudacao = "Olá!";
-console.log(saudacao.length); // 5 caracteres
+var saudacao = "Olá 👋";
+console.log(saudacao.length); // 6 caracteres
 ```
 
-Cada caractere em uma string pode ser acessado individualmente usando a notação de colchetes:
+`🤔` O caractere `O`, `l`, `à` e o espaço ` ` usam 16 bits cada um, enquanto o emoji `👋` usa 16. A propriedade `length` denota a quantidade de UTF-16 code points (pares de 8 bits) usados -- neste caso 6.
+
+Cada caractere em uma _string_ pode ser acessado individualmente usando a notação de colchetes `[]` (_square brackets_):
 
 ```javascript
 //    índices: 0123456789
@@ -306,45 +312,108 @@ console.log(palavra[4]); // "S"
 console.log(palavra[10]); // undefined (índice fora do alcance)
 ```
 
-Strings literais são definidas com aspas simples (`'`), aspas duplas (`"`) ou crases (`` ` ``). As crases permitem a interpolação de variáveis e expressões usando `${}`:
+`🥷` Passando o nome de um propriedade nos colchetes retorna o valor da propriedade, como `'JavaScript'['length']` retornaria `10`.
+
+Strings literais são definidas com aspas simples (`'` -- ou _single quote_), aspas duplas (`"` -- ou _double quote_) ou crases (`` ` `` ou _backtick_). As crases permitem a interpolação de variáveis e expressões usando a notação `${}`:
 
 ```javascript
 var nome = "Alice";
-var sobrenome = 'Silva';
+var sobrenome = 'Silva'; // aspas simples ou duplas não fazem diferença.
 var idade = 25;
 // Usando concatenação tradicional:
-console.log("Olá, " + nome + " " + sobrenome + "! Você tem " + idade + " anos."); // "Olá, Alice Silva! Você tem 25 anos."
+console.log("Olá, " + nome + " " + sobrenome + '! Você tem ' + idade + " anos."); // "Olá, Alice Silva! Você tem 25 anos."
 // Usando template literals (crases) com interpolação:
 console.log(`Olá, ${nome} ${sobrenome}! Você tem ${idade} anos.`); // "Olá, Alice Silva! Você tem 25 anos."
 ```
 
-Cada caractere em uma string tem um código numérico associado a ele, conhecido como código Unicode. Você pode obter o código Unicode de um caractere usando o método `charCodeAt()`:
+Cada caractere em uma string tem um código numérico associado a ele, conhecido como código (Unicode)[https://home.unicode.org]. Você pode obter o código Unicode de um caractere usando o método `charCodeAt()`:
 
 ```javascript
 var palavra = "JavaScript";
-console.log(palavra.charCodeAt(0)); // 74 (código Unicode de "J")
-console.log(palavra.charCodeAt(4)); // 83 (código Unicode de "S")
-console.log("A".charCodeAt(0)); // 65
-console.log("a".charCodeAt(0)); // 97
-console.log("€".charCodeAt(0)); // 8364
+console.log(palavra.codePointAt(0)); // 74 (código Unicode de "J")
+console.log(palavra.codePointAt(4)); // 83 (código Unicode de "S")
+console.log("A".codePointAt(0)); // 65
+console.log("a".codePointAt(0)); // 97
+console.log("€".codePointAt(0)); // 8364 símbolo da moeda Euro
 ```
 
-Da mesma forma, é possível obter o caractere correspondente a um código Unicode usando o método `String.fromCharCode()`:
+Da mesma forma, é possível obter o caractere correspondente a um código Unicode usando o método `String.fromCodePoint()`:
 
 ```javascript   
-console.log(String.fromCharCode(74)); // "J"
-console.log(String.fromCharCode(83)); // "S"
-console.log(String.fromCharCode(65)); // "A"
+console.log(String.fromCodePoint(74)); // "J"
+console.log(String.fromCodePoint(83)); // "S"
+console.log(String.fromCodePoint(65)); // "A"
+console.log(String.fromCodePoint(129399)); // "🥷"
 ```
 
 ### Não-Valores
 
-TODO
+JavaScript (e outras linguagens, claro) tem a representação do não-valor, isto é, da ausência de valor. Em outras palavras, você precisa de um símbolo (uma variável por exemplo) que terá um valor futuro ou que, ao buscar em algum lugar e não ser encontrado, assuma que não existe valor cabível.
+
+Os dois primeiros não-valores a entender são `undefined` e `null`. O primeiro indica a ausência de valor por omissão. Por exemplo, considere:
+
+```javascript
+var nome;
+console.log('O nome é', nome); // O nome é undefined
+```
+
+Declarar uma variável e não atribuir valor à ela resulta em um _não-valor_, isto é, a variável existe, não seria o caso de _undeclared_, mas não tem valor, ou melhor, tem valor _indefinido_ pela **omissão** da atribuição.
+
+O mesmo acontece com funções as quais não têm um retorno definido, como em:
+
+```javascript
+function incrementa(valor) {
+    if ('number' === typeof valor) return valor + 1;
+}
+console.log(incrementa(999)); // 1000
+console.log(incrementa('💸')); // undefined
+```
+
+Não há um tratamento para incrementar valores do tipo `string`, portanto `undefined` é a ausência de valor por **omissão** de `return`.
+
+Por outro lado, `null` denota a ausência **deliberada** de valor. Para saber como isso seria diferente, considere a mesma função `incrementa`:
+
+```javascript
+function incrementa(valor) {
+    if ('number' === typeof valor) return valor + 1;
+    return null;
+}
+console.log(incrementa(999)); // 1000
+console.log(incrementa('💸')); // null
+```
+
+Neste caso, há um retorno que diz explicitamente que não há o que retornar para um não-número. Observe que também seria possível escrever `return undefined`, mas não há sentido nisso pois é o retorno por omissão. A diferença está na leitura realizada (o significado obtido) por quem chama a função. Receber `null` indica que o nada foi retornado propositalmente.
+
+Uma variável também pode ter seu valor anulado, como em:
+
+
+```javascript
+// não sabemos se é maior de idade ou não se a idade não for um número
+var idade = 'sim';
+var maioridade = typeof idade !== 'number' ? null : idade < 18 ? 'menor' : 'maior'; 
+console.log(maioridade); // null
+console.log(maioridade ? `você é ${maioridade} de idade` : `não sabemos se você é maior de idade`);
+```
+
+Existe ainda um terceiro tipo de não-valor, mas não a ausência de valor total, apenas indicando que a ausência de valo numérico. Por isso é chamado de não-um-número, em Inglês: _Not a Number_, ou pelo "valor" literal `NaN`. Por exemplo:
+
+```javascript
+var valor = parseInt('texto');
+var x = 1;
+console.log(valor); // NaN
+// NaN com qualquer coisa ainda é NaN, como em:
+console.log(valor + x); // NaN
+```
+
+⚠️ Um fato curioso sobre `NaN` é que, diferente de `undefined` e `null`, você não pode comparar com a constante. Isto é, `console.log(parseInt('texto') === NaN)` retornará `false`, embora o resultado de `parseInt` seja `NaN`. Para testar se um valor é `NaN` use `Number.isNaN(valor)`, como em `console.log(Number.isNaN(parseInt('texto')))`.
+
+
+`🤔` A história do não-valor é longa, mas resumidamente ela data da década de 60 durante o projeto da linguagem de programação ALGOL W quando Tony Hoare (Sir Charles Antony Richard Hoare, formalmente) pensou em identificar algo que ainda não teria valor definido. Sir Hoare viria a se desculpar chamando a ideia de (_"meu erro de um bilhão de dólares"_)[https://news.ycombinator.com/item?id=12427069]. O não-valor vem em várias sintaxes, como `null` (JavaScript, Java, C#), `NULL` (SQL), `Nil` (Ruby), `None` (Python), etc.
 
 
 ### Variáveis e Constantes
 
-Variáveis são usadas para armazenar valores que podem ser alterados durante a execução do programa. Em JavaScript, você pode declarar variáveis usando as palavras-chave `var`, `let` ou `const`, embora este último não possa ser redeclarada nem reatribuída (não é tanto uma variável ao pé da letra). A diferença entre elas está no escopo e na mutabilidade:
+Variáveis são usadas para armazenar valores que podem ser alterados durante a execução do programa. Em JavaScript, você pode declarar variáveis usando as palavras-chave `var`, `let` ou `const`, embora este último não possa ser redeclarada nem reatribuída (não é tanto uma variável ao pé da letra `😬`). A diferença entre elas está no escopo e na mutabilidade:
 
 - `var`: tem escopo global ou de função e pode ser reatribuída e até redeclarada no mesmo escopo; 
 - `let`: tem escopo de bloco e pode ser reatribuída, mas não pode ser redeclarada no mesmo escopo;
@@ -395,6 +464,8 @@ A ordem de preferência para declarar variáveis em JavaScript é:
 2. `let` - para valores que podem ser reatribuídos, mas não redeclarados no mesmo escopo;
 3. `var` - apenas quando necessário, devido ao seu escopo mais amplo e comportamento legado.
 
+`ℹ️` Você verá apenas a declaração com `let`e `const` de agora em diante neste guia. O uso de `var` é útil para o aprendizado, sendo um bom mnemônico de _variàvel_, e só.
+
 
 ### Operadores
 
@@ -406,7 +477,7 @@ Operadores são símbolos ou palavras-chave que realizam operações sobre valor
 - Operadores de **Atribuição**: atribuem valores a variáveis. O operador mais comum é o igual `=`, mas existem também operadores compostos como adição e atribuição `+=`, subtração e atribuição `-=`, multiplicação e atribuição `*=`, e divisão e atribuição `/=`.
 - Operadores de **Incremento e Decremento**: aumentam ou diminuem o valor de uma variável em 1. O operador de incremento é `++` e o de decremento é `--`. Ainda podem ser usados na forma prefixada (`++variavel`, `--variavel`) ou pós-fixada (`variavel++`, `variavel--`).
 - Operadores **Ternários**: uma forma concisa de expressar uma condição. A sintaxe é `condição ? valorSeVerdadeiro : valorSeFalso`;
-- Operadores de **Tipo**: retornam o tipo de um valor. O operador `typeof` retorna uma string indicando o tipo do operando, por exemplo, `typeof 42` retorna `"number"`;
+- Operadores de **Tipo**: retornam o tipo de um valor. O operador `typeof` retorna uma string indicando o tipo do operando, por exemplo, `typeof 42` retorna  a _string_ `"number"`;
 - Operadores **Bit a Bit**: realizam operações a nível de bits em números. Exemplos incluem _E bit a bit_ `&`, _OU bit a bit_ `|`, _XOR bit a bit_ `^`, _deslocamento à esquerda_ `<<`, _deslocamento à direita com sinal_ `>>`, e _deslocamento à direita sem sinal_ `>>>`.
 
 Os trechos a seguir são curtos e podem ser testados diretamente no console do navegador ou no REPL do Node.js.
@@ -508,17 +579,17 @@ console.log(typeof(valor)); // "object"
 Exemplos de uso dos operadores bit a bit:
 
 ```javascript
-console.log(5 & 3); // 1 (0101 & 0011 = 0001 = 1)
-console.log(5 | 3); // 7 (0101 | 0011 = 0111 = 7)
-console.log(5 ^ 3); // 6 (0101 ^ 0011 = 0110 = 6)
-console.log(5 << 1); // 10 (0101 << 1 = 1010 = 10)
-console.log(5 >> 1); // 2 (0101 >> 1 = 0010 = 2)
-console.log(5 >>> 1); // 2 (0101 >>> 1 = 0010 = 2)
+console.log(5 & 3);   // 1 (0101 & 0011 = 0001 =  1)
+console.log(5 | 3);   // 7 (0101 | 0011 = 0111 =  7)
+console.log(5 ^ 3);   // 6 (0101 ^ 0011 = 0110 =  6)
+console.log(5 << 1); // 10 (0101 << 1   = 1010 = 10)
+console.log(5 >> 1);  // 2 (0101 >> 1   = 0010 =  2)
+console.log(5 >>> 1); // 2 (0101 >>> 1  = 0010 =  2)
 ```
 
 ### Expressões, Sentenças, Declarações e Blocos
 
-Em JavaScript, uma **expressão** é qualquer fragmento de código que produz um valor. Pode ser tão simples quanto um número ou uma string literal, ou tão complexo quanto uma chamada de função ou uma operação matemática. Por exemplo:
+Em JavaScript, uma **expressão** é qualquer fragmento de código que produz um valor. Pode ser tão simples quanto um número ou uma _string_ literal, ou tão complexo quanto uma chamada de função ou uma operação matemática. Por exemplo:
 
 ```javascript
 5 + 3; // expressão que produz o valor 8
@@ -538,21 +609,40 @@ if (x > 5) { // sentença condicional
 }
 ```
 
-As declarações são um tipo específico de sentença usadas para introduzir novas variáveis, funções ou outras entidades no escopo atual. Exemplos de declarações incluem:
+Sentenças não produzem valor como as expressões, por exemplo, a atribuição a seguir não é possível em JavaScript:
 
 ```javascript
-let y = 20; // declaração de variável
+const nota = 8;
+let aprovado = if (nota >= 7) 'sim'; // não intepreta: Uncaught SyntaxError: Unexpected token 'if'
+```
 
-function dobro(n) { // declaração de função
+Mas é possível em outras linguagens de programção, como em Ruby, onde `if` pode ser usado como sentença ou expressão, por exemplo:
+
+```ruby
+nota = 8
+aprovado = if nota >= 7 then 'Sim' end
+# ou melhor escrito como
+aprovado = 'Sim' if nota >= 7
+puts aprovado # Sim
+```
+
+Depois de expressões e sentenças, existem as declarações, que são um tipo específico de sentença usadas para introduzir novas variáveis, funções ou outras entidades no escopo atual. Exemplos de declarações incluem:
+
+```javascript
+let y = 20; // declaração de variável, precedido de var, const ou let
+
+function dobro(n) { // declaração de função, precedido por function
     return n * 2;
 }
 
 let triplo = function(n) { // expressão de função atribuída a uma variável
     return n * 3;
 };
+
+class Aprendiz {} // declaração de classe/objetos
 ```
 
-Os blocos são conjuntos de sentenças agrupadas entre chaves `{}`. Eles são usados para definir o escopo de variáveis e para agrupar sentenças em estruturas de controle, como _loops_ e condicionais. Por exemplo:
+Esses elementos podem ser organizados juntos como um bloco, que são conjuntos de sentenças agrupadas entre chaves `{}`. Eles são usados para definir o escopo de variáveis e para agrupar sentenças em estruturas de controle, como _loops_ e condicionais. Por exemplo:
 
 ```javascript
 let x = 10;
@@ -588,6 +678,7 @@ Estruturas de controle são usadas para controlar o fluxo de execução do códi
 - Controle de _loop_: `break` e `continue`
 - Tratamento de exceções: `throw`, `try`, `catch`, e `finally`
 - Declarações de término: `return`
+
 
 ### Estruturas Condicionais
 
@@ -719,7 +810,7 @@ switch (caractere) {
 }
 ```
 
-Na hora de implementar switch/case, sempre adicione o `break` ao final de cada caso, a menos que o _fall through_ seja intencional e estejas projetando o código considerando que aconteça.
+🐛 na hora de implementar `switch/case`, sempre adicione o `break` ao final de cada caso, a menos que o _fall through_ seja intencional e estejas projetando o código considerando que aconteça. _Switches_ são culpados comuns de erros e falhas quando não considerad o _fall through_.
 
 
 ### Estruturas de Repetição
@@ -740,12 +831,12 @@ O mesmo código pode ser escrito usando `do/while`, que garante que o bloco seja
 
 ```javascript
 let surpresa = "ah";
-let nivelSurpresa = 2;
+let nivelSurpresa = 10;
 do {
     surpresa += "h";
     if (surpresa.length == nivelSurpresa) surpresa += "!";
 } while (surpresa.length < nivelSurpresa);
-console.log(surpresa); // "ahh!"
+console.log(surpresa); // "ahhhhhhhhh!"
 ```
 
 Todos os exemplos acima, onde foram usados `while` e `do/while`, podem ser escritos usando `for`, que é especialmente útil quando o número de iterações é conhecido:
@@ -760,11 +851,27 @@ for (let i = surpresa.length; i < nivelSurpresa; i++) {
 console.log(surpresa); // "ahhhh!"
 ```
 
+⚠️ as estruturas `while` e `do/while` acima não entregam o mesmo resultado quando o `nivelSurpresa = 2` ou menos. A instrução _while_ não entrará. A instrução _do_ entrará pelo menos uma vez, então um `h` será adicionado pelo menos.
+
+🐛 em todos se o nível de surpresa for menor que o tamanho, uma exclamação não será adicionada, pois está condicionada ao _length_ ser igual ao nível. Para garantir que pelo menos uma `!` seja adicionada, independente da quantidade de `h`s adicionados, movemos para fora do laço, como a seguir:
+
+```javascript
+let surpresa = "ah";
+let nivelSurpresa = 1;
+while (surpresa.length < nivelSurpresa) surpresa += "h";
+// if (surpresa.length == nivelSurpresa) surpresa += "!";
+surpresa += "!";
+console.log(surpresa); // "ahhhhhhhhh!"
+```
+
+🗒️ os laços devem ter a menor quantidade de código quanto possível para evitar bugs. Ainda, quando uma instrução tem apenas uma linha, as `{}` podem ser omitidas.
+
+
 ### Estruturas para o Tratamento de Exceções
 
-Em JavaScript, o tratamento de exceções é realizado usando as palavras-chave `try`, `catch`, `finally` e `throw`. Esses construtos para o tratamento de fluxos excepcionais também é usada por outras linguagens, tais como Java e C#. Eles permitem que você lide com os casos especiais de forma controlada, evitando (ou fazendo) que o programa falhe abruptamente.
+Em JavaScript, o tratamento de exceções é realizado usando as palavras-chave `try`, `catch`, `finally` e `throw`. Esses construtos, usados para o tratamento de fluxos excepcionais, também existem por outras linguagens, tais como Java e C#. Eles permitem que você lide com os casos especiais de forma controlada, evitando (ou fazendo) que o programa falhe abruptamente.
 
-A implementação começa pelas funções que podem lançar exceções usando a instrução `throw`, como `throw new Error("mensagem de erro")`. As exceções são lançadas quando há algum problema que impede a função de computar ou retornar um valor válido. As condições são testadas condicionalmente e podem ocorrer por diversas razões, desde um parâmetro inválido, como informar uma quantidade negativa para um produto, até um estado inconsistente ou impossível de atingir, por exemplo, tentar sacar de uma conta bancária com saldo insuficiente.
+A implementação começa pelas funções que podem lançar exceções usando a instrução `throw`, como `throw new Error("mensagem de erro")` (`🤔` a palavra _throw_ em Português significa literalmente lançar, atirar). As exceções são lançadas quando há algum problema que impede a função de computar ou retornar um valor válido. As condições são testadas condicionalmente e podem ocorrer por diversas razões, desde um parâmetro inválido, como informar uma quantidade negativa para um produto, até um estado inconsistente ou impossível de atingir, por exemplo, tentar sacar de uma conta bancária com saldo insuficiente.
 
 Por exemplo, considere uma função para calcular as parcelas acumulando os centavos na última:
 
@@ -826,7 +933,7 @@ try {
 
 Note que a ordem das validações dentro da função é importante, pois a primeira condição que falhar lançará uma exceção, interrompendo a execução da função. Portanto, as validações devem ser organizadas de forma lógica para fornecer _feedback_ útil ao usuário ou chamador da função.
 
-Finalmente, o bloco `finally` pode ser usado para executar código que deve ser executado independentemente de uma exceção ter sido lançada ou não. Isso é útil para liberar recursos, fechar conexões ou realizar outras tarefas de limpeza, mais comuns quando usamos recuros externos, como arquivos ou conexões de rede. Aqui está um exemplo sintético simples:
+Finalmente, o bloco `finally` (sem trocadilhos 😎) pode ser usado para executar código que deve ser executado independentemente de uma exceção ter sido lançada ou não. Isso é útil para liberar recursos, fechar conexões ou realizar outras tarefas de limpeza, mais comuns quando usamos recuros externos, como arquivos ou conexões de rede. Aqui está um exemplo sintético simples:
 
 ```javascript
 function exemploFinally() { // abrindo, executando um sql e fechando uma conexão fictícia:
@@ -846,9 +953,11 @@ function exemploFinally() { // abrindo, executando um sql e fechando uma conexã
 }
 ```
 
+
 ## Funções
 
 Praticamente todas as linguagens de programação suportam o conceito de funções, que são blocos reutilizáveis de código que realizam uma tarefa específica. As funções também são conhecidas como métodos, procedimentos ou sub-rotinas em outras linguagens. Estes são conceitos um pouco diferentes, mas para os propósitos deste material, usaremos o termo "função" de forma genérica, já que a essência permanece a mesma: declarar um bloco de código que pode ser reutilizado em diferentes partes do programa.
+
 
 ### Declaração de Funções
 
@@ -1201,7 +1310,7 @@ funcaoA(7); // Inicia a execução a partir da função A
 // Retornando para o chamador...
 ```
 
-Cada função têm seu próprio escopo, o que significa que parâmetros e variáveis declaradas dentro de uma função não são acessíveis fora dela, a menos que sejam retornadas ou atribuídas a variáveis globais. Isso ajuda a evitar conflitos de nomes e mantém o código organizado. No exemplo acima, as variáveis `n` em cada função são independentes umas das outras.
+Cada função têm seu próprio escopo, o que significa que parâmetros e variáveis declaradas dentro de uma função não são acessíveis fora dela, a menos que sejam retornadas ou atribuídas a variáveis globais. Isso ajuda a evitar conflitos de nomes e mantém o código organizado. No exemplo acima, as variáveis `n` em cada função são independentes umas das outras, isto é, cada função tem seu próprio `n`.
 
 As funções são empilhadas na pilha de chamadas (_call stack_), onde a função que está sendo executada no momento está no topo da pilha. Quando uma função chama outra, a nova função é adicionada ao topo da pilha, e quando uma função termina sua execução, ela é removida da pilha, retornando o controle para a função anterior. A seguir está uma representação visual simplificada da pilha de chamadas durante a execução do exemplo acima:
 
