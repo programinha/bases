@@ -39,7 +39,7 @@ As linguagens de programação servem para nós expressarmos o que queremos que 
     - [Estruturas de Dados Elementares](#estruturas-de-dados-elementares)
       - [Notação Literal de Objetos em JavaScript](#notação-literal-de-objetos-em-javascript)
         - [JavaScript Object Notation - JSON](#javascript-object-notation---json)
-      - [Classes e Objetos em JavaScript](#classes-e-objetos-em-javascript)
+      - [Classes de Objetos em JavaScript](#classes-de-objetos-em-javascript)
       - [Arrays](#arrays)
       - [Matrizes](#matrizes)
       - [Conjuntos](#conjuntos)
@@ -866,7 +866,7 @@ surpresa += "!";
 console.log(surpresa); // "ahhhhhhhhh!"
 ```
 
-🗒️ os laços devem ter a menor quantidade de código quanto possível para evitar bugs. Ainda, quando uma instrução tem apenas uma linha, as `{}` podem ser omitidas.
+`🗒️` os laços devem ter a menor quantidade de código quanto possível para evitar bugs. Ainda, quando uma instrução tem apenas uma linha, as `{}` podem ser omitidas.
 
 
 ### Estruturas para o Tratamento de Exceções
@@ -935,7 +935,7 @@ try {
 
 Note que a ordem das validações dentro da função é importante, pois a primeira condição que falhar lançará uma exceção, interrompendo a execução da função. Portanto, as validações devem ser organizadas de forma lógica para fornecer _feedback_ útil ao usuário ou chamador da função.
 
-Finalmente, o bloco `finally` (sem trocadilhos 😎) pode ser usado para executar código que deve ser executado independentemente de uma exceção ter sido lançada ou não. Isso é útil para liberar recursos, fechar conexões ou realizar outras tarefas de limpeza, mais comuns quando usamos recuros externos, como arquivos ou conexões de rede. Aqui está um exemplo sintético simples:
+Finalmente, o bloco `finally` (sem trocadilhos `😎`) pode ser usado para executar código que deve ser executado independentemente de uma exceção ter sido lançada ou não. Isso é útil para liberar recursos, fechar conexões ou realizar outras tarefas de limpeza, mais comuns quando usamos recuros externos, como arquivos ou conexões de rede. Aqui está um exemplo sintético simples:
 
 ```javascript
 function exemploFinally() { // abrindo, executando um sql e fechando uma conexão fictícia:
@@ -1930,9 +1930,7 @@ delete pessoa.telefone; // remove a propriedade telefone do objeto pessoa
 console.log(pessoa.telefone); // undefined (a propriedade telefone não existe mais)
 ```
 
-ℹ️ A POO está fora do escopo deste guia, porém com o básico sobre métodos e propriedades já é possível criar blocos de dados+lógica (ou estado e comportamento no linguajar orientado a objetos).
-
-⚠️ Não confunda a notação literal de objetos com JSON. O primeiro é usado na linguagem para descrever objetos, com propriedades e comportamento (métodos). JSON, por outro lado, é uma notação de dados, usada para serializar e transmitir dados entre sistemas, sem comportamento (sem métodos). A seguir, uma breve introdução ao JSON.
+`⚠️` Não se deve confundir a notação literal de objetos com JSON. O primeiro é usado na linguagem para descrever objetos, com propriedades e comportamento (métodos). JSON, por outro lado, é uma notação de dados, usada para serializar e transmitir dados entre sistemas, sem comportamento (sem métodos). A seguir, uma breve introdução ao JSON.
 
 ##### JavaScript Object Notation - JSON
 
@@ -1957,10 +1955,13 @@ A anatomia de um JSON é composta por pares chave-valor, onde as chaves são str
 }
 ```
 
-Note duas diferenças importantes entre JSON e a notação literal de objetos em JavaScript:
+Note as principais diferenças entre JSON e a notação literal de objetos em JavaScript:
 
-1. Não há métodos: as funções não podem ser representadas em JSON, apenas dados.
-2. As chaves (nomes da propriedade) devem ser strings entre aspas duplas `"`, como em `"nome"` em vez de só `nome`.
+1. JSON não permite métodos: as funções não podem ser representadas em JSON, apenas dados;
+2. JSON requer que as chaves (nomes da propriedade) sejam strings entre aspas duplas `"`, como em `"nome"` em vez de só `nome`;
+3. JSON não permite valores `undefined`, funções ou símbolos como valores;
+4. JSON não permite comentários, enquanto JavaScript permite comentários de linha (`//`) e de bloco (`/* ... */`);
+5. JSON não permite vírgula final após o último par chave-valor, enquanto JavaScript permite.
 
 Objetos JSON podem ser convertidos para objetos JavaScript usando a função `JSON.parse()`, e objetos JavaScript podem ser convertidos para JSON usando a função `JSON.stringify()`. Por exemplo:
 
@@ -1978,12 +1979,39 @@ console.log(jsonString2); // '{"nome":"Maria Souza","idade":25}'
 
 Como JSONs podem ser representados como strings, eles podem ser transmitidos entre sistemas, armazenados em arquivos ou bancos de dados, e utilizados em APIs para troca de informações. A simplicidade e a legibilidade do JSON o tornam uma escolha popular para comunicação entre aplicações web e serviços.
 
+Strings com objetos mal-formados não podem ser convertidas para JSON, e o mesmo vale para objetos JavaScript que contenham funções ou propriedades com valores `undefined`. Por exemplo:
 
-#### Classes e Objetos em JavaScript
+```javascript
+const jsonStringInvalido = '{"nome": "João Silva", "idade": undefined}'; // inválido, pois undefined não é permitido em JSON
+const pessoaInvalida = { nome: "Maria Souza", idade: undefined }; // inválido, pois undefined não é permitido
+// JSON.parse(jsonStringInvalido); // Isso lançará um erro de sintaxe
+// JSON.stringify(pessoaInvalida); // Isso retornará '{"nome":"Maria Souza"}
+```
+
+Enquanto objetos podem ter a _trailing comma_ (vírgula final), JSON não permite, portanto, a seguinte representação é inválida:
+
+```json
+{
+    "nome": "João Silva",
+    "idade": 30,
+}
+```
+
+Finalmente, JSON, diferente de código JavaScript, não permite comentários. Portanto, a seguinte representação é inválida:
+
+```json
+{
+    "nome": "João Silva", // Nome completo da pessoa
+    "idade": 30 // Idade em anos
+}
+```
+
+
+#### Classes de Objetos em JavaScript
 
 JavaScript é uma linguagem orientada a objetos baseada em protótipos, o que significa que os objetos podem herdar propriedades e métodos diretamente de outros objetos. No entanto, a partir do ECMAScript 6 (ES6), JavaScript introduziu a sintaxe de classes, que fornece uma maneira mais familiar e estruturada de criar objetos e lidar com herança.
 
-Tenha em consideração que Programação Orientada a Objetos (POO) é um tópico extenso por si só e mereceria um guia apenas para tratar do paradigma. Nesta seção é abordado apenas o mínimo em JavaScript para implementar classes que tenham estado (atributos e propriedades) e comportamento (métodos).
+`ℹ️` Tenha em consideração que Programação Orientada a Objetos (POO) é um tópico extenso por si só e mereceria um guia apenas para tratar do paradigma. Nesta seção é abordado apenas o mínimo em JavaScript para implementar classes que tenham estado (atributos e propriedades) e comportamento (métodos).
 
 Como exemplo, pense na representação de horário, de `00:00:00` à `23:59:59`. Embora tudo possa ser representado como _string_ (ex.: `"13:23:41"`), na maioria das vezes um tipo customizados são mais adequados. Tipos customizados podem ser implementados de diversas formas, as linguagens de programação disponibilizam construtos para tal, como records, structs e, claro, CLASSES. A seguir, a implementação de horário:
 
@@ -2438,7 +2466,7 @@ console.log(turma.alunos.get("2026003").nome); // Carlos Souza
 
 ### Estruturas de Dados não existentes em JavaScript
 
-Existem diversas estruturas de dados e inúmeras formas de combiná-las. Algumas são mais populares e, portanto, estão disponíveis por padrão nas linguagens e plataformas de programação. No entanto, nenhuma linguagem ou plataforma suporta todas nativamente. É o caso de JavaScript, que não possui nem algumas estruturas de dados populares `record` (registro) ou `struct` (estrutura), como em outras linguagens de programação (como em C, Java, C#). JS também não possui filas (_queues_) e pilhas (_stacks_) como estruturas de dados nativas. Por ser fracamente tipada, não há tuplas (_tuples_) nem outras estruturas homogêneas -- aquelas cujos todos os elementos são do mesmo tipo ou tipo derivado. Para todos esses casos de uso, existem linguagens de programacão mais adequadas, ou então é possível implementar algumas dessas estruturas manualmente em JavaScript, compondo sobre as estruturas de dados elementares disponíveis -- mas sempre tendo em consideração a natureza dinâmica da linguagem.
+Existem diversas estruturas de dados e inúmeras formas de combiná-las. Algumas são mais populares e, portanto, estão disponíveis por padrão nas linguagens e plataformas de programação. No entanto, nenhuma linguagem ou plataforma suporta todas nativamente. É o caso de JavaScript, que não possui algumas estruturas de dados populares `record` (registro) ou `struct` (estrutura), como em outras linguagens de programação (como em C, Java, C#). JS também não possui filas (_queues_) e pilhas (_stacks_) como estruturas de dados nativas. Por ser fracamente tipada, não há tuplas (_tuples_) nem outras estruturas homogêneas -- aquelas cujos todos os elementos são do mesmo tipo ou tipo derivado. Para todos esses casos de uso, existem linguagens de programacão mais adequadas, ou então é possível implementar algumas dessas estruturas manualmente em JavaScript, compondo sobre as estruturas de dados elementares disponíveis -- mas sempre tendo em consideração a natureza dinâmica da linguagem.
 
 ## Testagem
 
@@ -2585,6 +2613,7 @@ Ou, podes pesquisar sobre os seguintes tópicos que não foram abordados neste g
 - [Backend Node API](https://www.google.com/search?q=js+backend+node+api);
 - [Indexed collections](https://www.google.com/search?q=js+indexed+collections);
 - [e mais](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference).
+
 
 ## Considerações Finais
 
